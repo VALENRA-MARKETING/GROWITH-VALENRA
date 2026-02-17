@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VALENRA AGENCY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#0f0f0f;
+  color:white;
+  overflow-x:hidden;
+}
+
+header{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(-45deg,#0f0f0f,#111,#1c1c1c,#000);
+  background-size:400% 400%;
+  animation:gradient 10s ease infinite;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+header h1{
+  font-size:3rem;
+  background:linear-gradient(90deg,#00f5a0,#00d9f5);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:fadeDown 1.5s ease;
+}
+
+header p{
+  margin-top:20px;
+  opacity:0.8;
+  animation:fadeUp 2s ease;
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+section{
+  padding:80px 10%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+  font-size:2rem;
+  color:#00f5a0;
+}
+
+.cards{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  background:#1a1a1a;
+  padding:30px;
+  width:300px;
+  border-radius:20px;
+  transition:0.4s;
+  opacity:0;
+  transform:translateY(50px);
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 20px #00f5a055;
+}
+
+.button{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 25px;
+  background:linear-gradient(90deg,#00f5a0,#00d9f5);
+  color:black;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.button:hover{
+  transform:scale(1.1);
+}
+
+.portfolio{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.portfolio img{
+  width:100%;
+  border-radius:15px;
+  transition:0.3s;
+}
+
+.portfolio img:hover{
+  transform:scale(1.05);
+}
+
+iframe{
+  width:100%;
+  height:600px;
+  border:none;
+  border-radius:15px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#111;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>VALENRA MARKETINGS</h1>
+    <p>IMA & SMMA Growth Agency</p>
+    <a href="#form" class="button">Work With Us</a>
+  </div>
+</header>
+
+<section>
+  <h2 class="section-title">Our Services</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>IMA Business</h3>
+      <p>Helping clients grow through strategic investment & marketing systems.</p>
+    </div>
+    <div class="card">
+      <h3>SMMA Business</h3>
+      <p>We scale brands using paid ads, social media strategy & digital funnels.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Portfolio</h2>
+  <div class="portfolio">
+    <img src="https://via.placeholder.com/400x300">
+    <img src="https://via.placeholder.com/400x300">
+    <img src="https://via.placeholder.com/400x300">
+  </div>
+</section>
+
+<section id="form">
+  <h2 class="section-title">Apply To Work With Us</h2>
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScWkH8wsEwwVWiGG3ZoH469BUFiZJ11hfzuhyHrxAj3uFWVNQ/viewform?embedded=true"></iframe>
+</section>
+
+<section>
+  <h2 class="section-title">Contact & Socials</h2>
+  <div class="social-links">
+    <p>Email: <a href="mailto:your@email.com">your@email.com</a></p>
+    <a href="https://instagram.com/yourinstagram" target="_blank">Instagram</a>
+    <a href="https://facebook.com/yourfacebook" target="_blank">Facebook</a>
+    <a href="https://linkedin.com/in/yourlinkedin" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 VALENRA AGENCY | All Rights Reserved
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.card');
+window.addEventListener('scroll', ()=>{
+  const trigger = window.innerHeight * 0.85;
+  cards.forEach(card=>{
+    const cardTop = card.getBoundingClientRect().top;
+    if(cardTop < trigger){
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
